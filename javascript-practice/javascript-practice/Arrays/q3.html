@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q3 - Interactive FAQ</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;background:#f6f7fb;color:#1d2433}header,section,footer{background:#fff;border:1px solid #dde1ea;border-radius:8px;padding:16px;margin-bottom:16px}h1,h2,h3{margin:.2em 0 .5em}button{padding:7px 12px;margin:3px;border:0;border-radius:6px;background:#2f5bd8;color:#fff;cursor:pointer}button:hover{background:#2347ad}input,select{padding:7px;border:2px solid #ccd;border-radius:6px}ul{padding-left:0;list-style:none}
+.faq-item{border:2px solid #dde1ea;border-radius:8px;margin-bottom:10px;padding:10px;transition:background .2s}
+.question{font-weight:700;cursor:pointer;margin:0}
+.answer{display:none;margin-top:8px}</style>
+</head>
+<body>
+<header><h1>FAQ</h1><p>Click a question to toggle. Double-click a question to collapse all.</p></header>
+<main><section>
+<div class="faq-item"><h3 class="question">How do I place an order?</h3><div class="answer"><p>Add items to the cart and checkout.</p><input type="text" placeholder="Any follow-up?"></div></div>
+<div class="faq-item"><h3 class="question">What payment methods are accepted?</h3><div class="answer"><p>Cards, UPI and net banking.</p><input type="text" placeholder="Ask about payments"></div></div>
+<div class="faq-item"><h3 class="question">How long does delivery take?</h3><div class="answer"><p>Usually 3-5 business days.</p><input type="text" placeholder="Your pincode"></div></div>
+<div class="faq-item"><h3 class="question">Can I return a product?</h3><div class="answer"><p>Yes, within 7 days of delivery.</p><input type="text" placeholder="Order number"></div></div>
+<div class="faq-item"><h3 class="question">How do I contact support?</h3><div class="answer"><p>Email support@example.com.</p><input type="text" placeholder="Your email"></div></div>
+</section></main>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js></script>
+<script src="q3.js"></script>
+</body>
+</html>

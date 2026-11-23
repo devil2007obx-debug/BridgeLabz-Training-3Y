@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q4 - Special Offer Banner</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;background:#f6f7fb;color:#1d2433}header,section,footer{background:#fff;border:1px solid #dde1ea;border-radius:8px;padding:16px;margin-bottom:16px}h1,h2,h3{margin:.2em 0 .5em}button{padding:7px 12px;margin:3px;border:0;border-radius:6px;background:#2f5bd8;color:#fff;cursor:pointer}button:hover{background:#2347ad}input,select{padding:7px;border:2px solid #ccd;border-radius:6px}ul{padding-left:0;list-style:none}
+.banner{padding:18px;border-radius:8px;margin-bottom:8px;color:#fff;font-weight:600}
+.b1{background:#2f5bd8}.b2{background:#c2185b}.b3{background:#2e7d32}
+#rotator{position:relative;height:70px}#rotator .slide{position:absolute;inset:0;display:none}</style>
+</head>
+<body>
+<header><h1>Special Offers</h1></header>
+<main>
+<section><h2>Banners</h2>
+<div class="banner b1">Flat 20% off on electronics</div>
+<div class="banner b2">Buy 1 Get 1 on fashion</div>
+<div class="banner b3">Free shipping above Rs 999</div>
+<button id="hide">Hide</button><button id="show">Show</button>
+<button id="slideUp">Slide Up</button><button id="slideDown">Slide Down</button>
+<button id="fadeOut">Fade Out</button><button id="fadeIn">Fade In</button></section>
+<section><h2>Auto-rotating banners (every 5 s)</h2>
+<div id="rotator">
+<div class="banner b1 slide">Diwali Sale - up to 50% off</div>
+<div class="banner b2 slide">New arrivals: Winter collection</div>
+<div class="banner b3 slide">Members get extra 10% off</div>
+<div class="banner b1 slide">Clearance - last few days</div>
+<div class="banner b2 slide">Gift cards now available</div>
+</div></section></main>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js></script>
+<script src="q4.js"></script>
+</body>
+</html>

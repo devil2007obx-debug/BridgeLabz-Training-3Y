@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q9 - Multi-jQuery Widgets</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;background:#f6f7fb;color:#1d2433}header,section,footer{background:#fff;border:1px solid #dde1ea;border-radius:8px;padding:16px;margin-bottom:16px}h1,h2,h3{margin:.2em 0 .5em}button{padding:7px 12px;margin:3px;border:0;border-radius:6px;background:#2f5bd8;color:#fff;cursor:pointer}button:hover{background:#2347ad}input,select{padding:7px;border:2px solid #ccd;border-radius:6px}ul{padding-left:0;list-style:none}
+.widget{border:2px solid #dde1ea;border-radius:8px;padding:12px;margin-bottom:10px}
+.widget.active{border-color:#2f5bd8;background:#eaf0ff}
+#carousel{position:relative;height:70px}.cslide{position:absolute;inset:0;display:none;padding:20px;color:#fff;border-radius:8px;font-weight:700}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5)}
+#modal{background:#fff;max-width:340px;margin:15vh auto;padding:20px;border-radius:8px}
+#tip{position:absolute;display:none;background:#222;color:#fff;padding:4px 8px;border-radius:4px;font-size:.8rem;z-index:10}</style>
+</head>
+<body>
+<header><h1>Dashboard</h1><p id="versions"></p></header>
+<main>
+<section class="widget" id="w1"><h2>Carousel (jQuery v1)</h2>
+<div id="carousel">
+<div class="cslide" style="background:#2f5bd8">Slide 1: Welcome</div>
+<div class="cslide" style="background:#c2185b">Slide 2: Sales up 12%</div>
+<div class="cslide" style="background:#2e7d32">Slide 3: New users</div>
+<div class="cslide" style="background:#e08a00">Slide 4: Server healthy</div>
+<div class="cslide" style="background:#6a1b9a">Slide 5: Goals met</div>
+</div></section>
+<section class="widget" id="w2"><h2>Notifications (jQuery v2)</h2>
+<button class="notify" data-msg="You have 3 new messages">Messages</button>
+<button class="notify" data-msg="Backup completed">Backup</button>
+<button class="notify" data-msg="Payment received">Payment</button></section>
+<section class="widget" id="w3"><h2>Tooltips (jQuery v2)</h2>
+<button class="tt" data-tip="Opens settings">Settings</button>
+<button class="tt" data-tip="Shows your profile">Profile</button>
+<button class="tt" data-tip="Logs you out">Logout</button>
+<button class="tt" data-tip="Get help">Help</button>
+<button class="tt" data-tip="Dashboard home">Home</button></section>
+</main>
+<div id="overlay"><div id="modal"><h3>Notification</h3><p id="modalText"></p><button id="closeModal">Close</button></div></div>
+<div id="tip"></div>
+<!-- Two jQuery versions loaded one after the other -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script src="q9.js"></script>
+</body>
+</html>

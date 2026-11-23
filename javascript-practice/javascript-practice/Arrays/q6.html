@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q6 - Event Subscription Panel</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;background:#f6f7fb;color:#1d2433}header,section,footer{background:#fff;border:1px solid #dde1ea;border-radius:8px;padding:16px;margin-bottom:16px}h1,h2,h3{margin:.2em 0 .5em}button{padding:7px 12px;margin:3px;border:0;border-radius:6px;background:#2f5bd8;color:#fff;cursor:pointer}button:hover{background:#2347ad}input,select{padding:7px;border:2px solid #ccd;border-radius:6px}ul{padding-left:0;list-style:none}
+li.topic{display:flex;align-items:center;gap:8px;padding:8px;border:2px solid #dde1ea;border-radius:8px;margin-bottom:6px}
+.topic .label{flex:1}.status{font-size:.85rem;color:#888}.on .status{color:#2e7d32;font-weight:700}
+#msg{padding:10px;background:#d6f5dc;border-radius:6px;margin-bottom:10px;display:none}
+button:disabled{background:#aab}</style>
+</head>
+<body>
+<header><h1>Subscription Panel</h1></header>
+<main><section><div id="msgBox"></div>
+<ul id="topics">
+<li class="topic"><span class="label">Tech News</span><span class="status">Off</span><button class="sub">Subscribe</button><button class="unsub">Unsubscribe</button><button class="remove">Remove</button></li>
+<li class="topic"><span class="label">Sports</span><span class="status">Off</span><button class="sub">Subscribe</button><button class="unsub">Unsubscribe</button><button class="remove">Remove</button></li>
+<li class="topic"><span class="label">Music</span><span class="status">Off</span><button class="sub">Subscribe</button><button class="unsub">Unsubscribe</button><button class="remove">Remove</button></li>
+<li class="topic"><span class="label">Movies</span><span class="status">Off</span><button class="sub">Subscribe</button><button class="unsub">Unsubscribe</button><button class="remove">Remove</button></li>
+<li class="topic"><span class="label">Travel</span><span class="status">Off</span><button class="sub">Subscribe</button><button class="unsub">Unsubscribe</button><button class="remove">Remove</button></li>
+</ul>
+<input type="text" id="newTopic" placeholder="New topic"><button id="add">Add Topic</button></section></main>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js></script>
+<script src="q6.js"></script>
+</body>
+</html>

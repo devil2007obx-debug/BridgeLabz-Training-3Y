@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q5 - Team Members Directory</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;background:#f6f7fb;color:#1d2433}header,section,footer{background:#fff;border:1px solid #dde1ea;border-radius:8px;padding:16px;margin-bottom:16px}h1,h2,h3{margin:.2em 0 .5em}button{padding:7px 12px;margin:3px;border:0;border-radius:6px;background:#2f5bd8;color:#fff;cursor:pointer}button:hover{background:#2347ad}input,select{padding:7px;border:2px solid #ccd;border-radius:6px}ul{padding-left:0;list-style:none}
+.dept{border:2px solid #dde1ea;border-radius:8px;padding:10px;margin-bottom:10px}
+.dept-title{cursor:pointer;display:inline-block}
+.employee{padding:8px;margin:4px 0;border-radius:6px;background:#f1f3f9}
+.name{cursor:pointer;font-weight:600}.manager .name{color:#c2185b}
+.contact{display:none;margin-left:10px;font-size:.85rem;color:#555}
+.hl{background:#ffe08a!important}.sib{background:#c8f0c8!important}</style>
+</head>
+<body>
+<header><h1>Team Directory</h1>
+<button id="random">Select Random Employee</button>
+<p>Click manager = highlight reports. Hover name = contact. Click department = colour members.</p></header>
+<main><section id="directory">
+<div class="dept"><h2 class="dept-title">Engineering</h2> <button class="toggle">Collapse/Expand</button>
+<ul class="members">
+<li class="employee manager" data-id="m1"><span class="name">Asha (Manager)</span><span class="contact">asha@corp.com</span></li>
+<li class="employee" data-manager="m1"><span class="name">Ravi</span><span class="contact">ravi@corp.com</span></li>
+<li class="employee" data-manager="m1"><span class="name">Neha</span><span class="contact">neha@corp.com</span></li>
+<li class="employee" data-manager="m1"><span class="name">Karan</span><span class="contact">karan@corp.com</span></li>
+</ul></div>
+<div class="dept"><h2 class="dept-title">Marketing</h2> <button class="toggle">Collapse/Expand</button>
+<ul class="members">
+<li class="employee manager" data-id="m2"><span class="name">Vikram (Manager)</span><span class="contact">vikram@corp.com</span></li>
+<li class="employee" data-manager="m2"><span class="name">Sneha</span><span class="contact">sneha@corp.com</span></li>
+<li class="employee" data-manager="m2"><span class="name">Arjun</span><span class="contact">arjun@corp.com</span></li>
+</ul></div>
+</section></main>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js></script>
+<script src="q5.js"></script>
+</body>
+</html>

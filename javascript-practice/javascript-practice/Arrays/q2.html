@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Q2 - Product Highlight</title>
+<style>*{box-sizing:border-box}body{font-family:system-ui,sans-serif;max-width:760px;margin:0 auto;padding:24px;background:#f6f7fb;color:#1d2433}header,section,footer{background:#fff;border:1px solid #dde1ea;border-radius:8px;padding:16px;margin-bottom:16px}h1,h2,h3{margin:.2em 0 .5em}button{padding:7px 12px;margin:3px;border:0;border-radius:6px;background:#2f5bd8;color:#fff;cursor:pointer}button:hover{background:#2347ad}input,select{padding:7px;border:2px solid #ccd;border-radius:6px}ul{padding-left:0;list-style:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.product{border:2px solid #dde1ea;border-radius:8px;padding:12px;background:#fff;cursor:pointer;position:relative}
+.product[data-discount]{border-color:#e08a00;background:#fff8ec}
+.product.highlight{background:#d9f2ff}
+.details{display:none;font-size:.85rem;color:#555;margin-top:6px}
+.fav{position:absolute;top:8px;right:10px;font-size:1.5rem;color:#aaa}
+.fav.selected{color:#e0245e}</style>
+</head>
+<body>
+<header><h1>Our Products</h1><p>Click to highlight, hover for details, click the heart to favourite.</p></header>
+<main><section class="grid">
+<article class="product" data-stock="5" data-discount="20%"><span class="fav">&#9825;</span><h3>Headphones</h3><p>Rs 2,999</p><p class="details">Wireless, 30h battery. 20% off!</p></article>
+<article class="product" data-stock="0"><span class="fav">&#9825;</span><h3>Keyboard</h3><p>Rs 1,499</p><p class="details">Mechanical, RGB lights.</p></article>
+<article class="product" data-stock="12" data-discount="10%"><span class="fav">&#9825;</span><h3>Mouse</h3><p>Rs 799</p><p class="details">Ergonomic, 1600 DPI. 10% off!</p></article>
+<article class="product" data-stock="3"><span class="fav">&#9825;</span><h3>Monitor</h3><p>Rs 9,999</p><p class="details">24 inch Full HD IPS.</p></article>
+<article class="product" data-stock="0" data-discount="30%"><span class="fav">&#9825;</span><h3>Webcam</h3><p>Rs 1,999</p><p class="details">1080p with microphone. 30% off!</p></article>
+</section></main>
+<script src=https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js></script>
+<script src="q2.js"></script>
+</body>
+</html>
