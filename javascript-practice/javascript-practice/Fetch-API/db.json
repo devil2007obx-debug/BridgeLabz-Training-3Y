@@ -1,8 +1,7 @@
-{ "tasks": [
-  {"id":1,"title":"Finish jQuery assignment","priority":"high","completed":false},
-  {"id":2,"title":"Buy groceries","priority":"low","completed":true},
-  {"id":3,"title":"Prepare presentation","priority":"medium","completed":false},
-  {"id":4,"title":"Fix login bug","priority":"high","completed":true},
-  {"id":5,"title":"Read a chapter","priority":"low","completed":false},
-  {"id":6,"title":"Team meeting notes","priority":"medium","completed":false}
+{ "employees": [
+  {"id":1,"name":"Asha Verma","status":"active"},
+  {"id":2,"name":"Ravi Kumar","status":"inactive"},
+  {"id":3,"name":"Neha Singh","status":"active"},
+  {"id":4,"name":"Karan Mehta","status":"active"},
+  {"id":5,"name":"Sneha Rao","status":"inactive"}
 ]}

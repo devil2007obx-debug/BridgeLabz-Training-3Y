@@ -1,36 +1,54 @@
-// Q3 - jQuery AJAX with query parameters and PATCH
-$(function () {
-  var API = "http://localhost:3003/tasks";
+// Q2 - XMLHttpRequest: GET all employees, PATCH on toggle with optimistic UI
+var API = "http://localhost:3002/employees";
+var list = document.getElementById("list");
+var msg = document.getElementById("msg");
 
-  function load() {
-    var f = $("#filter").val(), params = {};
-    if (f === "completed") params.completed = true;       // /tasks?completed=true
-    else if (f !== "all") params.priority = f;            // /tasks?priority=high
-    $.getJSON(API, params)
-      .done(render)
-      .fail(function () { $("#msg").text("Could not load tasks."); });
-  }
+function showMsg(text, cls) { msg.textContent = text; msg.className = cls || ""; }
 
-  function render(tasks) {
-    var $ul = $("#tasks").empty();
-    if (!tasks.length) { $ul.append("<li>No tasks found</li>"); return; }
-    $.each(tasks, function (_, t) {
-      $ul.append($("<li>").toggleClass("done", t.completed).attr("data-id", t.id)
-        .append($('<input type="checkbox">').prop("checked", t.completed))
-        .append($('<span class="t">').text(t.title))
-        .append($('<span class="badge">').text(t.priority)));
+function render(employees) {
+  list.innerHTML = "";
+  employees.forEach(function (emp) {
+    var li = document.createElement("li");
+    li.innerHTML = '<span class="name"></span><span class="st"></span>' +
+      '<label class="sw"><input type="checkbox"><span class="sl"></span></label>';
+    li.querySelector(".name").textContent = emp.name;
+    var box = li.querySelector("input");
+    var st = li.querySelector(".st");
+    box.checked = emp.status === "active";
+    st.textContent = emp.status;
+
+    box.addEventListener("change", function () {
+      var newStatus = box.checked ? "active" : "inactive";
+      st.textContent = newStatus;                       // update UI immediately
+      patchStatus(emp.id, newStatus, function (ok) {
+        if (!ok) {                                      // failed -> revert UI + error
+          box.checked = !box.checked;
+          st.textContent = box.checked ? "active" : "inactive";
+          showMsg("Could not update " + emp.name + ". Please try again.", "err");
+        } else {
+          showMsg(emp.name + " is now " + newStatus, "ok");
+        }
+      });
     });
-  }
-
-  // Checkbox click -> PATCH completed (delegated: works for re-rendered rows)
-  $("#tasks").on("change", "input", function () {
-    var $li = $(this).closest("li"), box = this, done = box.checked;
-    $.ajax({ url: API + "/" + $li.data("id"), method: "PATCH",
-             contentType: "application/json", data: JSON.stringify({ completed: done }) })
-      .done(function () { $li.toggleClass("done", done); if ($("#filter").val() !== "all") load(); })
-      .fail(function () { box.checked = !done; $("#msg").text("Update failed."); });
+    list.appendChild(li);
   });
+}
 
-  $("#filter").on("change", load);
-  load();
-});
+function patchStatus(id, status, done) {
+  var xhr = new XMLHttpRequest();
+  xhr.open("PATCH", API + "/" + id);
+  xhr.setRequestHeader("Content-Type", "application/json");
+  xhr.onload = function () { done(xhr.status >= 200 && xhr.status < 300); };
+  xhr.onerror = function () { done(false); };
+  xhr.send(JSON.stringify({ status: status }));
+}
+
+// GET all employees
+var xhr = new XMLHttpRequest();
+xhr.open("GET", API);
+xhr.onload = function () {
+  if (xhr.status === 200) render(JSON.parse(xhr.responseText));
+  else showMsg("Failed to load employees.", "err");
+};
+xhr.onerror = function () { showMsg("Server not reachable.", "err"); };
+xhr.send();

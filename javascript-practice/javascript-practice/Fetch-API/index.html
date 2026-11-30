@@ -3,16 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Q3 - Task Manager</title>
+<title>Q2 - Employee Status</title>
 <style>body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;background:#f6f7fb;color:#1d2433}section,header{background:#fff;border:1px solid #dde1ea;border-radius:8px;padding:16px;margin-bottom:16px}input,select,button{padding:8px;border:2px solid #ccd;border-radius:6px}button{background:#2f5bd8;color:#fff;border:0;cursor:pointer}ul{list-style:none;padding:0}li{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #eee}.err{color:#c62828}.ok{color:#2e7d32}.warn{background:#fff3cd;padding:8px;border-radius:6px}
-li.done .t{text-decoration:line-through;color:#888}.badge{font-size:.75rem;padding:2px 8px;border-radius:10px;background:#e3e8ff}</style>
+li{justify-content:space-between}.sw{position:relative;width:46px;height:24px}.sw input{opacity:0;width:0;height:0}.sl{position:absolute;inset:0;background:#bbb;border-radius:24px;cursor:pointer;transition:.2s}.sl:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.2s}input:checked+.sl{background:#2e7d32}input:checked+.sl:before{transform:translateX(22px)}#msg{min-height:1.2em}</style>
 </head>
 <body>
-<header><h1>Task Manager</h1>
-<select id="filter"><option value="all">All Tasks</option><option value="low">Low Priority</option><option value="medium">Medium Priority</option><option value="high">High Priority</option><option value="completed">Completed</option></select>
-<p id="msg" class="err"></p></header>
-<main><section><ul id="tasks"></ul></section></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<header><h1>Employee Status Dashboard</h1><p id="msg"></p></header>
+<main><section><ul id="list"></ul></section></main>
+
 <script src="script.js"></script>
 </body>
 </html>
