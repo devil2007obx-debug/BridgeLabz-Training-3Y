@@ -1,8 +1,8 @@
-{ "products": [
-  {"id":1,"name":"Wireless Headphones","price":2999,"image":"https://placehold.co/60x60?text=HP"},
-  {"id":2,"name":"Mechanical Keyboard","price":1499,"image":"https://placehold.co/60x60?text=KB"},
-  {"id":3,"name":"Gaming Mouse","price":799,"image":"https://placehold.co/60x60?text=MS"},
-  {"id":4,"name":"Laptop Stand","price":999,"image":"https://placehold.co/60x60?text=LS"},
-  {"id":5,"name":"USB Wireless Charger","price":1299,"image":"https://placehold.co/60x60?text=WC"},
-  {"id":6,"name":"Bluetooth Speaker","price":1999,"image":"https://placehold.co/60x60?text=SP"}
+{ "tasks": [
+  {"id":1,"title":"Finish jQuery assignment","priority":"high","completed":false},
+  {"id":2,"title":"Buy groceries","priority":"low","completed":true},
+  {"id":3,"title":"Prepare presentation","priority":"medium","completed":false},
+  {"id":4,"title":"Fix login bug","priority":"high","completed":true},
+  {"id":5,"title":"Read a chapter","priority":"low","completed":false},
+  {"id":6,"title":"Team meeting notes","priority":"medium","completed":false}
 ]}

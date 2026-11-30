@@ -1,36 +1,36 @@
-// Q1 - Live search with jQuery AJAX (json-server full-text search: ?q=value)
+// Q3 - jQuery AJAX with query parameters and PATCH
 $(function () {
-  var API = "http://localhost:3001/products";
-  var timer, lastReq;
+  var API = "http://localhost:3003/tasks";
 
-  function render(list) {
-    var $ul = $("#results").empty();
-    if (!list.length) { $ul.append("<li>No products found</li>"); return; }
-    $.each(list, function (_, p) {
-      $ul.append($("<li>")
-        .append($('<img class="thumb">').attr("src", p.image))
-        .append($("<strong>").text(p.name))
-        .append($("<span>").text("Rs " + p.price)));
+  function load() {
+    var f = $("#filter").val(), params = {};
+    if (f === "completed") params.completed = true;       // /tasks?completed=true
+    else if (f !== "all") params.priority = f;            // /tasks?priority=high
+    $.getJSON(API, params)
+      .done(render)
+      .fail(function () { $("#msg").text("Could not load tasks."); });
+  }
+
+  function render(tasks) {
+    var $ul = $("#tasks").empty();
+    if (!tasks.length) { $ul.append("<li>No tasks found</li>"); return; }
+    $.each(tasks, function (_, t) {
+      $ul.append($("<li>").toggleClass("done", t.completed).attr("data-id", t.id)
+        .append($('<input type="checkbox">').prop("checked", t.completed))
+        .append($('<span class="t">').text(t.title))
+        .append($('<span class="badge">').text(t.priority)));
     });
   }
 
-  function search(q) {
-    if (lastReq) lastReq.abort();            // cancel outdated request
-    $("#loading").show();                    // loading indicator ON
-    lastReq = $.ajax({ url: API, method: "GET", data: { q: q } })
-      .done(render)
-      .fail(function (xhr, status) {
-        if (status !== "abort") $("#results").html('<li class="err">Could not reach the server.</li>');
-      })
-      .always(function () { $("#loading").hide(); });
-  }
-
-  // Fires on every keystroke (small debounce to avoid spamming the server)
-  $("#search").on("input", function () {
-    var v = $.trim($(this).val());
-    clearTimeout(timer);
-    timer = setTimeout(function () { search(v); }, 200);
+  // Checkbox click -> PATCH completed (delegated: works for re-rendered rows)
+  $("#tasks").on("change", "input", function () {
+    var $li = $(this).closest("li"), box = this, done = box.checked;
+    $.ajax({ url: API + "/" + $li.data("id"), method: "PATCH",
+             contentType: "application/json", data: JSON.stringify({ completed: done }) })
+      .done(function () { $li.toggleClass("done", done); if ($("#filter").val() !== "all") load(); })
+      .fail(function () { box.checked = !done; $("#msg").text("Update failed."); });
   });
 
-  search("");  // show all products on load
+  $("#filter").on("change", load);
+  load();
 });

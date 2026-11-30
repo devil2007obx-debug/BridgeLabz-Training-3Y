@@ -3,13 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Q1 - Live Search</title>
+<title>Q3 - Task Manager</title>
 <style>body{font-family:system-ui,sans-serif;max-width:720px;margin:0 auto;padding:24px;background:#f6f7fb;color:#1d2433}section,header{background:#fff;border:1px solid #dde1ea;border-radius:8px;padding:16px;margin-bottom:16px}input,select,button{padding:8px;border:2px solid #ccd;border-radius:6px}button{background:#2f5bd8;color:#fff;border:0;cursor:pointer}ul{list-style:none;padding:0}li{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #eee}.err{color:#c62828}.ok{color:#2e7d32}.warn{background:#fff3cd;padding:8px;border-radius:6px}
-.thumb{width:60px;height:60px;border-radius:6px;object-fit:cover}.spin{display:none;color:#2f5bd8}</style>
+li.done .t{text-decoration:line-through;color:#888}.badge{font-size:.75rem;padding:2px 8px;border-radius:10px;background:#e3e8ff}</style>
 </head>
 <body>
-<header><h1>Live Product Search</h1><input id="search" placeholder="Search products..." autocomplete="off"> <span class="spin" id="loading">Loading...</span></header>
-<main><section><ul id="results"></ul></section></main>
+<header><h1>Task Manager</h1>
+<select id="filter"><option value="all">All Tasks</option><option value="low">Low Priority</option><option value="medium">Medium Priority</option><option value="high">High Priority</option><option value="completed">Completed</option></select>
+<p id="msg" class="err"></p></header>
+<main><section><ul id="tasks"></ul></section></main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
 <script src="script.js"></script>
 </body>
